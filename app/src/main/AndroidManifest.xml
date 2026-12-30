@@ -28,6 +28,7 @@
         android:required="false"/>
 
     <application
+        tools:replace="android:icon,android:logo"
         android:name="de.danoeh.antennapod.PodcastApp"
         android:icon="@drawable/onda_launcher"
         android:roundIcon="@drawable/onda_launcher"
@@ -37,7 +38,7 @@
         android:theme="@style/Theme.AntennaPod.Splash"
         android:usesCleartextTraffic="true"
         android:supportsRtl="true"
-        android:logo="@mipmap/ic_launcher"
+        android:logo="@drawable/onda_launcher"
         android:resizeableActivity="true"
         android:allowAudioPlaybackCapture="true"
         android:enableOnBackInvokedCallback="true"
