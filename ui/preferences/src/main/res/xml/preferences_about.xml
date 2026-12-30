@@ -3,10 +3,10 @@
         xmlns:android="http://schemas.android.com/apk/res/android">
 
     <Preference
-            android:layout="@layout/about_teaser"/>
+            android:title="@string/app_name" android:summary="@string/ondapod_notice"/>
     <Preference
             android:key="about_version"
-            android:title="@string/antennapod_version"
+            android:title="@string/app_name"
             android:icon="@drawable/ic_star"
             android:summary="1.7.2 (asd8qs)"/>
     <Preference

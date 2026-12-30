@@ -1065,4 +1065,5 @@
     <string name="wearos_download_to_watch" tools:ignore="UnusedResources">Download to watch</string>
     <string name="wearos_delete_from_watch" tools:ignore="UnusedResources">Delete from watch</string>
     <string name="wearos_on_watch" tools:ignore="UnusedResources">On watch</string>
+    <string name="ondapod_notice">Independent fork of AntennaPod © AntennaPod contributors. OndaPod changes © 2026 dubidasfp-cyber. GPL-3.0. Support and source code on the OndaPod GitHub repository.</string>
 </resources>

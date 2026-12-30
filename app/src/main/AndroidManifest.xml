@@ -29,8 +29,8 @@
 
     <application
         android:name="de.danoeh.antennapod.PodcastApp"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher"
+        android:icon="@drawable/onda_launcher"
+        android:roundIcon="@drawable/onda_launcher"
         android:label="@string/app_name"
         android:backupAgent=".storage.importexport.OpmlBackupAgent"
         android:restoreAnyVersion="true"

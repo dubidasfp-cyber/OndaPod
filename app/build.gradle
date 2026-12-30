@@ -12,8 +12,9 @@ android {
         // Version code schema:
         // "1.2.3-beta4"    -> 1020304
         // "1.2.3"          -> 1020395
+        applicationId "io.github.dubidasfpcyber.ondapod"
         versionCode 3130001
-        versionName "3.13.0-beta1"
+        versionName "3.13.0-beta1-onda1"
     }
 
     signingConfigs {
@@ -30,13 +31,13 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix ".debug"
-            resValue "string", "provider_authority", "de.danoeh.antennapod.debug.provider"
+            resValue "string", "provider_authority", "io.github.dubidasfpcyber.ondapod.debug.provider"
         }
         release {
-            resValue "string", "provider_authority", "de.danoeh.antennapod.provider"
+            resValue "string", "provider_authority", "io.github.dubidasfpcyber.ondapod.provider"
             minifyEnabled true
             shrinkResources true
-            signingConfig signingConfigs.releaseConfig
+            if (project.hasProperty("releaseStoreFile")) signingConfig signingConfigs.releaseConfig
             testProguardFiles "proguard-test.cfg"
         }
     }

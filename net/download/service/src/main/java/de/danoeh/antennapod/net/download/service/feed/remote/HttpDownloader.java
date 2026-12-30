@@ -101,7 +101,16 @@ public class HttpDownloader extends Downloader {
                 }
             }
 
-            Response response = newCall(httpReq);
+            Request source = httpReq.build();
+            Response response = newCall(source);
+            if (request.getFeedfileType() == FeedMedia.FEEDFILETYPE_FEEDMEDIA && !cancelled
+                    && TextUtils.isEmpty(request.getUsername()) && TextUtils.isEmpty(request.getPassword())
+                    && "www.ivoox.com".equalsIgnoreCase(uri.getHost())) {
+                response = IvooxDownload.preferFullEpisode(source, response, this::newCall);
+                if (response.code() == HttpURLConnection.HTTP_OK) {
+                    request.setSoFar(0);
+                }
+            }
             responseBody = response.body();
             String contentEncodingHeader = response.header("Content-Encoding");
             boolean isGzip = false;
@@ -244,10 +253,10 @@ public class HttpDownloader extends Downloader {
         }
     }
 
-    private Response newCall(Request.Builder httpReq) throws IOException {
+    private Response newCall(Request httpReq) throws IOException {
         OkHttpClient httpClient = AntennapodHttpClient.getHttpClient();
         try {
-            return httpClient.newCall(httpReq.build()).execute();
+            return httpClient.newCall(httpReq).execute();
         } catch (IOException e) {
             Log.e(TAG, e.toString());
             if (e.getMessage() != null && e.getMessage().contains("PROTOCOL_ERROR")) {
@@ -255,7 +264,7 @@ public class HttpDownloader extends Downloader {
                 httpClient = httpClient.newBuilder()
                         .protocols(Collections.singletonList(Protocol.HTTP_1_1))
                         .build();
-                return httpClient.newCall(httpReq.build()).execute();
+                return httpClient.newCall(httpReq).execute();
             } else {
                 throw e;
             }

@@ -11,10 +11,12 @@ import androidx.media3.common.PlaybackException;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.database.StandaloneDatabaseProvider;
 import androidx.media3.datasource.DataSource;
+import androidx.media3.datasource.DataSpec;
 import androidx.media3.datasource.DefaultDataSource;
 import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.datasource.HttpDataSource;
 import androidx.media3.datasource.ResolvingDataSource;
+import androidx.media3.datasource.cache.Cache;
 import androidx.media3.datasource.cache.CacheDataSource;
 import androidx.media3.datasource.cache.LeastRecentlyUsedCacheEvictor;
 import androidx.media3.datasource.cache.SimpleCache;
@@ -28,6 +30,7 @@ import androidx.media3.exoplayer.source.MediaSource;
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy;
 import androidx.media3.extractor.DefaultExtractorsFactory;
 import androidx.media3.extractor.mp3.Mp3Extractor;
+import de.danoeh.antennapod.net.common.IvooxMedia;
 import de.danoeh.antennapod.net.common.NetworkUtils;
 import de.danoeh.antennapod.net.common.UserAgentInterceptor;
 import de.danoeh.antennapod.playback.base.MediaItemAdapter;
@@ -162,6 +165,14 @@ public class ExoPlayerUtils {
                         Collections.singletonMap("Authorization", authHeader));
             }
             DataSource.Factory dataSourceFactory = new DefaultDataSource.Factory(context, httpDataSourceFactory);
+            String uri = mediaItem.localConfiguration != null
+                    ? mediaItem.localConfiguration.uri.toString() : "";
+            IvooxMedia ivoox = authHeader == null ? IvooxMedia.fromEnclosure(uri) : null;
+            if (ivoox != null) {
+                CacheDataSource.Factory cache = new CacheDataSource.Factory().setCache(simpleCache)
+                        .setUpstreamDataSourceFactory(dataSourceFactory);
+                return new ResolvingDataSource.Factory(cache, new IvooxStreamResolver(ivoox, simpleCache));
+            }
             DataSource.Factory resolvingFactory = new ResolvingDataSource.Factory(dataSourceFactory, dataSpec -> {
                 String originalUrl = dataSpec.uri.toString();
                 if (!originalUrl.startsWith("http")) {
@@ -177,14 +188,34 @@ public class ExoPlayerUtils {
                 }
                 return dataSpec.withUri(Uri.parse(resolvedUrl));
             });
-            String uri = mediaItem.localConfiguration != null
-                    ? mediaItem.localConfiguration.uri.toString() : "";
             if (uri.startsWith("http")) {
                 return new CacheDataSource.Factory()
                         .setCache(simpleCache)
                         .setUpstreamDataSourceFactory(resolvingFactory);
             }
             return resolvingFactory;
+        }
+
+        static class IvooxStreamResolver implements ResolvingDataSource.Resolver {
+            private final IvooxMedia media;
+            private final Cache cache;
+            private Uri streamUri;
+
+            IvooxStreamResolver(IvooxMedia media, Cache cache) {
+                this.media = media;
+                this.cache = cache;
+            }
+
+            @NonNull
+            @Override
+            public synchronized DataSpec resolveDataSpec(@NonNull DataSpec dataSpec) {
+                if (streamUri == null) {
+                    String webUrl = media.getWebUrl();
+                    streamUri = Uri.parse(cache.isCached(webUrl, dataSpec.position, 1)
+                            ? webUrl : media.resolveStreamUrl());
+                }
+                return dataSpec.buildUpon().setUri(streamUri).setKey(streamUri.toString()).build();
+            }
         }
 
         @NonNull

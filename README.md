@@ -1,44 +1,23 @@
-# AntennaPod
+# OndaPod
 
-[![GitHub check runs](https://img.shields.io/github/actions/workflow/status/AntennaPod/AntennaPod/checks.yml?branch=develop)](https://github.com/AntennaPod/AntennaPod/actions/workflows/checks.yml?query=branch%3Adevelop)
-[![License: GPL v3](https://img.shields.io/github/license/AntennaPod/AntennaPod)](https://www.gnu.org/licenses/gpl-3.0)
-[![GitHub Release](https://img.shields.io/github/v/release/AntennaPod/AntennaPod)](https://github.com/AntennaPod/AntennaPod/releases)
-[![https://img.shields.io/github/commits-since/AntennaPod/AntennaPod/latest/develop](https://img.shields.io/github/commits-since/AntennaPod/AntennaPod/latest/develop)](https://github.com/AntennaPod/AntennaPod/commits/develop/)
-[![Translations on Weblate](https://hosted.weblate.org/widget/antennapod/app/svg-badge.svg?native=1)](https://hosted.weblate.org/engage/antennapod/)
-[![Good first issue](https://img.shields.io/github/issues-search?query=repo%3AAntennaPod%2FAntennaPod%20is%3Aopen%20is%3Aissue%20label%3A%22Good%20first%20issue%22&label=Good%20first%20issue&labelColor=grey&color=%235F1984)](https://github.com/AntennaPod/AntennaPod/labels/Good%20first%20issue)
+OndaPod é um reprodutor de podcasts para Android 6.0 ou posterior. É um fork independente do [AntennaPod](https://github.com/AntennaPod/AntennaPod), sem vínculos oficiais com o AntennaPod ou o iVoox.
 
-This is the official repository of AntennaPod, the easy-to-use, flexible and open-source podcast manager for Android.
+## Instalar
 
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png"
-      alt="Get it on Google Play"
-      height="70">](https://play.google.com/store/apps/details?id=de.danoeh.antennapod)
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-      alt="Get it on F-Droid"
-      height="70">](https://f-droid.org/app/de.danoeh.antennapod)
+Abre [Releases](https://github.com/dubidasfp-cyber/OndaPod/releases), escolhe a versom e descarrega o APK. OndaPod instala-se em separado. Para levar as tuas subscriçons, exporta um OPML na aplicaçom anterior e importa-o no OndaPod. O OPML nom inclui o histórico de escuita.
 
-<img src="https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/00.png" alt="Screenshot 0" height="200"> <img src="https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/01.png" alt="Screenshot 1" height="200"> <img src="https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/02.png" alt="Screenshot 2" height="200"> <img src="https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/03.png" alt="Screenshot 3" height="200"> <img src="https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/04.png" alt="Screenshot 4" height="200"> <img src="https://raw.githubusercontent.com/AntennaPod/StoreMetadata/main/listings/en-US/graphics/phone-screenshots/05.png" alt="Screenshot 5" height="200">
+## Escuitar e transferir
 
+Escolhe um episódio e usa os botons habituais de reproduçom ou transferência. Quando um RSS público do iVoox redirige a um fragmento reconhecido, OndaPod procura um MP3 público maior para o mesmo episódio. Podes escuitar sem descarregar previamente o ficheiro inteiro. Se já tinhas descarregado o fragmento, elimina essa descarga antes de repetir.
 
-## Feedback
-You can use the [AntennaPod Forum](https://forum.antennapod.org/) for discussions about the app or just podcasting in general.
+A disponibilidade depende do iVoox. A comparaçom de tamanhos nom garante que o áudio esteja completo. Os feeds com credenciais ficam fora desta verificaçom. A consulta adicional contacta o iVoox e pode seguir redireçons aos seus servidores de áudio. OndaPod nom distribui episódios.
 
-Bug reports and feature requests can be submitted [here](https://github.com/AntennaPod/AntennaPod/issues) (please read the [instructions](https://github.com/AntennaPod/AntennaPod/blob/develop/CONTRIBUTING.md) on how to report a bug and how to submit a feature request first!).
+## Código e suporte
 
-We also hold regular community calls to discuss anything AntennaPod-related. [Come join the next call](https://forum.antennapod.org/t/monthly-community-call/1869)!
+The first beta is based on [AntennaPod 2d92659](https://github.com/AntennaPod/AntennaPod/commit/2d9265905889aa49191478af89dc3a22fec03b49). Changes made on 2026-12-30 include public iVoox audio selection, streaming cache separation, download range validation, tests, branding, package ID and support links.
 
-## Help to test AntennaPod
-AntennaPod has many users and we don't want them to run into trouble when we add a new feature. It's important that we have a significant group test our app, so that we know all possible combinations of phones, Android versions and use cases work as expected. Check out our wiki on how to join our [Beta testing program](https://antennapod.org/documentation/general/beta)! If a bug is reported during the beta period, chances are high that it will be fixed before the upcoming stable version. If it is reported later, fixing might take another full beta cycle. So definitely let us know if something is not right.
+Build with JDK 21, Android SDK 36 and the included Gradle wrapper. Run `./gradlew :app:assembleFreeDebug` for development or `./gradlew :app:assembleFreeRelease` for an unsigned release to sign with your own Android key. Run `./gradlew :net:common:testFreeDebugUnitTest :net:download:service:testFreeDebugUnitTest :playback:service:testFreeDebugUnitTest` to test the affected modules.
 
-## License
+Report OndaPod issues [here](https://github.com/dubidasfp-cyber/OndaPod/issues). Include the app version and a public episode link. Keep private feed URLs and credentials out of reports.
 
-AntennaPod is licensed under the GNU General Public License (GPL-3.0). You can find the license text in the [LICENSE](https://github.com/AntennaPod/AntennaPod/blob/develop/LICENSE) file.
-
-## Translating AntennaPod
-
-If you want to translate AntennaPod into another language, you can visit our [Weblate page](https://hosted.weblate.org/projects/antennapod/).
-
-
-## Building AntennaPod
-
-You can build AntennaPod just like any other Android project. Refer to the [instructions](https://github.com/AntennaPod/AntennaPod/blob/develop/CONTRIBUTING.md) for more details.
-
+Copyright © [AntennaPod contributors](CONTRIBUTORS.md). OndaPod modifications © 2026 dubidasfp-cyber. Distributed under [GNU GPL v3](LICENSE). Original notices and third-party licenses remain applicable.
